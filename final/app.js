@@ -10,6 +10,7 @@ const app = express();
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
+app.use(require("./middleware/requestLogger"));   // logs every request
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));   // reads HTML form data into req.body
 
@@ -25,7 +26,7 @@ app.use(session({
   }
 }));
 app.use(flash());
-app.use(require("./middleware/locals"));
+app.use(require("./middleware/locals"));           // cartCount + flash for every view
 
 app.use("/", require("./routes/shop"));
 app.use("/cart", require("./routes/cart"));
