@@ -13,11 +13,14 @@
           <%= product.stock > 0 ? "In stock" : "Out of stock" %>
         </p>
         <p><%= product.description %></p>
-        <div class="mb-3">
-          <label for="qty" class="form-label">Quantity</label>
-          <input type="number" id="qty" class="form-control w-25" value="1" min="1">
-        </div>
-        <button class="btn btn-dark btn-lg rounded-pill px-5">Add to Cart</button>
+
+        <form action="/cart/add/<%= product._id %>" method="POST">
+          <div class="mb-3">
+            <label for="qty" class="form-label">Quantity</label>
+            <input type="number" id="qty" name="qty" class="form-control w-25" value="1" min="1">
+          </div>
+          <button type="submit" class="btn btn-dark btn-lg rounded-pill px-5">Add to Cart</button>
+        </form>
       </div>
     </div>
   </main>
