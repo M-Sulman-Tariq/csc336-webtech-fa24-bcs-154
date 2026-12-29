@@ -1,0 +1,79 @@
+.announcement {
+  background-color: #ff4f00;
+  font-size: 0.85rem;
+}
+
+.logo {
+  color: #ff4f00;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.hero {
+  background-color: #425572;
+}
+
+.card-img-top {
+  height: 240px;
+  object-fit: cover;
+  background-color: #eee;
+  border-radius: 0;
+}
+
+.card-title a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- Task 1: CSS-only category filter ---------- */
+#filter input[type="radio"] { display: none; }
+
+#filter label {
+  padding: 6px 16px;
+  margin: 0 4px 16px 0;
+  border: 1px solid #999;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+#filter input:checked + label {
+  background: hsl(18, 70%, 45%);
+  border-color: hsl(18, 70%, 45%);
+  color: #fff;
+}
+
+#audio:checked ~ #grid .col:not(.audio),
+#wear:checked  ~ #grid .col:not(.wear),
+#shoes:checked ~ #grid .col:not(.shoes) {
+  display: none;
+}
+
+/* ---------- Task 2: product page grid + sticky box ---------- */
+.product-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-areas:
+    "image"
+    "details"
+    "desc";
+}
+.pimg     { grid-area: image; }
+.pdetails { grid-area: details; }
+.pdesc    { grid-area: desc; }
+
+@media (min-width: 654px) {
+  .product-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "image details"
+      "desc  desc";
+  }
+  .pdetails {
+    position: sticky;
+    top: 84px;
+    align-self: start;
+  }
+}
+/* ---------- Task 3: hidden by search ---------- */
+.no-match { display: none !important; }
